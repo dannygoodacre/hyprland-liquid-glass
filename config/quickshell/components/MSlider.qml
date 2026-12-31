@@ -26,6 +26,9 @@ Item {
     // isn't a percentage and the built-in readout would mislead.
     property bool showReadout: true
 
+    // Value change per mouse-wheel notch; 0 leaves the wheel alone, so scrolling pages still scroll.
+    property real wheelStep: 0
+
     implicitHeight: 30
 
     // Exposed so callers can avoid fighting an active drag with external
@@ -43,6 +46,22 @@ Item {
 
     readonly property real _frac: root.maxValue > 0
         ? Math.max(0, Math.min(1, root.value / root.maxValue)) : 0
+
+    WheelHandler {
+        enabled: root.wheelStep > 0
+        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+        onWheel: (event) => {
+            // Shift steps by 1%. Some setups report Shift+wheel as horizontal, hence the x fallback.
+            const step = (event.modifiers & Qt.ShiftModifier) ? 0.01 : root.wheelStep
+            const delta = event.angleDelta.y || event.angleDelta.x
+            const v = Math.max(0, Math.min(root.maxValue, root.value + delta / 120 * step))
+            root.value = v
+            root.moved(v)
+            wheelDone.restart()
+        }
+    }
+    // Commit once the wheel rests, so slow backends are not called on every notch.
+    Timer { id: wheelDone; interval: 200; onTriggered: root.committed(root.value) }
 
     Icon {
         id: leadIcon
