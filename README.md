@@ -35,7 +35,7 @@ Not affiliated with or endorsed by Apple. Apple, macOS, and Liquid Glass are tra
 
     sudo pacman -S --needed hyprland quickshell kitty starship awww hypridle hyprlock grim slurp \
       wl-clipboard wf-recorder jq brightnessctl btop python qt6-5compat shader-slang sddm \
-      polkit-kde-agent firefox yazi playerctl libnotify
+      polkit-kde-agent firefox yazi playerctl libnotify wireplumber
 
 Env settings assume an NVIDIA GPU (`config/hypr/modules/env.lua`).
 
