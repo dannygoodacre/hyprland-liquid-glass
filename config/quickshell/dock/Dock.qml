@@ -22,7 +22,6 @@ import "../themes"
 PanelWindow {
     id: dock
 
-    readonly property bool edgeLight: Material3.dockEdgeLight
     property string mode: "rest"   // "rest" | "peek" | "open"
 
     // Every mode change goes through here: it records the capsule's size
@@ -218,7 +217,7 @@ PanelWindow {
         // mode, where it would otherwise grey the white glass.
         ShaderEffect {
             anchors.fill: parent
-            visible: dock.edgeLight
+            visible: Material3.edgeLight
             fragmentShader: Qt.resolvedUrl("droplet.frag.qsb")
             property vector2d itemSize: Qt.vector2d(width, height)
             property real radius: capsule.radius
