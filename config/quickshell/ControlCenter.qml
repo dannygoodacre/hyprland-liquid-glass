@@ -18,6 +18,7 @@ import "themes"
 // refuses to load from outside the launched file's directory.
 FloatingWindow {
     id: window
+    readonly property bool edgeLight: Material3.dockEdgeLight   // read by ChromeEdge
 
     title: "Control Center"
     minimumSize: Qt.size(880, 560)

@@ -216,6 +216,7 @@ Singleton {
     // `reduceMotion` is a global hint consumers can check to skip/shorten
     // spring & easing animations.
     property real shapeScale: 1.0
+    property bool dockEdgeLight: true   // lit rims on the dock and its panel
     property bool reduceMotion: false
 
     // ── Type scale (family + size) ───────────────────────────────
@@ -327,6 +328,7 @@ Singleton {
             property real fontScale: 1.0
             property real shapeScale: 1.0
             property bool reduceMotion: false
+            property bool dockEdgeLight: true
         }
         onLoaded: {
             presetId        = themeConfig.preset
@@ -339,6 +341,7 @@ Singleton {
             fontScale       = themeConfig.fontScale
             shapeScale      = themeConfig.shapeScale
             reduceMotion    = themeConfig.reduceMotion
+            dockEdgeLight   = themeConfig.dockEdgeLight
         }
     }
 
@@ -352,6 +355,7 @@ Singleton {
         themeConfig.fontScale    = fontScale
         themeConfig.shapeScale   = shapeScale
         themeConfig.reduceMotion = reduceMotion
+        themeConfig.dockEdgeLight = dockEdgeLight
         themeFile.writeAdapter()
         exportTimer.restart()
     }
@@ -366,6 +370,7 @@ Singleton {
     function setFontScale(v)  { fontScale = v;     save() }
     function setShapeScale(v) { shapeScale = v;    save() }
     function setReduceMotion(v) { reduceMotion = v; save() }
+    function setDockEdgeLight(v) { dockEdgeLight = v; save() }
     function setDynamicColor(v) { dynamicColor = v; save() }
     function setDynamicAccent(c) { dynamicAccent = c; save() }
     function setThemeMode(mode) { themeMode = mode; save() }
