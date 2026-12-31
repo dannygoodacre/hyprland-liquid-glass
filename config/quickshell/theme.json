@@ -15,5 +15,6 @@
     "showMedia": true,
     "showNightLight": true,
     "showUsage": true,
-    "showWifi": true
+    "showWifi": true,
+    "dockDoubleStroke": false
 }

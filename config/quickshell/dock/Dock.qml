@@ -67,6 +67,31 @@ PanelWindow {
         }
     }
 
+    // Double downstroke: touch the edge (pill), lift a little, and come down again to open the dock.
+    // The pointer stops at the screen edge, so the lift is the only way to tell two strokes apart.
+    property bool onEdge: false
+    property double liftedAt: 0
+    function lift() {
+        if (!onEdge) return
+        onEdge = false
+        liftedAt = Date.now()
+    }
+    // Watches the whole window from the parent, so it never takes hover away from the pill.
+    HoverHandler {
+        id: pointer
+        parent: dock.contentItem
+        onHoveredChanged: if (!hovered) dock.lift()
+        onPointChanged: {
+            if (!hovered) return
+            const above = dock.height - point.position.y
+            if (above > 10) dock.lift()
+            else if (above <= 3 && !dock.onEdge) {
+                dock.onEdge = true
+                if (Material3.dockDoubleStroke && dock.mode === "peek" && !dock.lent && Date.now() - dock.liftedAt < 700) dock.setMode("open")
+            }
+        }
+    }
+
     // The spotlight launcher has borrowed this capsule (it draws it moving to
     // the centre of the screen); hide ours until it comes back.
     readonly property bool lent: !!dock.screen && ShellState.spotlightScreen === dock.screen.name
