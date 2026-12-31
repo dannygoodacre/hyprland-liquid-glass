@@ -3,6 +3,8 @@
 A Liquid Glass Hyprland session that sits next to an existing one, plus a matching SDDM login theme.
 Based on [sudarshanmg/liquid-glass](https://github.com/sudarshanmg/liquid-glass) (commit e1dffd3, MIT).
 
+Not affiliated with or endorsed by Apple. Apple, macOS, and Liquid Glass are trademarks of Apple Inc.
+
 ## Not in this repo
 
 - Wallpaper: put one at `~/.config/wallpapers/wallpaper.jpg`, or change `config/hypr/modules/autostart.lua`.
