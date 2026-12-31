@@ -226,6 +226,7 @@ Singleton {
     property bool showDark: true
     property bool showAirplane: true
     property bool showNightLight: true
+    property bool dockDoubleStroke: false
     property bool dockFollowPointer: false   // false: the dock stays centred
     property bool reduceMotion: false
 
@@ -348,6 +349,7 @@ Singleton {
             property bool showDark: true
             property bool showAirplane: true
             property bool showNightLight: true
+            property bool dockDoubleStroke: false
             property bool dockFollowPointer: false
         }
         onLoaded: {
@@ -371,6 +373,7 @@ Singleton {
             showDark = themeConfig.showDark
             showAirplane = themeConfig.showAirplane
             showNightLight = themeConfig.showNightLight
+            dockDoubleStroke = themeConfig.dockDoubleStroke
             dockFollowPointer = themeConfig.dockFollowPointer
         }
     }
@@ -395,6 +398,7 @@ Singleton {
         themeConfig.showDark = showDark
         themeConfig.showAirplane = showAirplane
         themeConfig.showNightLight = showNightLight
+        themeConfig.dockDoubleStroke = dockDoubleStroke
         themeConfig.dockFollowPointer = dockFollowPointer
         themeFile.writeAdapter()
         exportTimer.restart()
@@ -420,6 +424,7 @@ Singleton {
     function setShowDark(v) { showDark = v; save() }
     function setShowAirplane(v) { showAirplane = v; save() }
     function setShowNightLight(v) { showNightLight = v; save() }
+    function setDockDoubleStroke(v) { dockDoubleStroke = v; save() }
     function setDockFollowPointer(v) { dockFollowPointer = v; save() }
     function setDynamicColor(v) { dynamicColor = v; save() }
     function setDynamicAccent(c) { dynamicAccent = c; save() }

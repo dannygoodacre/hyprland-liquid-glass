@@ -374,6 +374,15 @@ Flickable {
                     onToggled: (c) => Material3.setDockFollowPointer(c)
                 }
             }
+
+            SettingsRow {
+                label: "Double stroke to open"
+                description: "Touch the bottom edge, lift a little and touch it again to open the full dock."
+                MSwitch {
+                    checked: Material3.dockDoubleStroke
+                    onToggled: (c) => Material3.setDockDoubleStroke(c)
+                }
+            }
         }
 
         SettingsSection {

@@ -16,5 +16,6 @@
     "showNightLight": true,
     "showPillWifi": true,
     "showUsage": true,
-    "showWifi": true
+    "showWifi": true,
+    "dockDoubleStroke": false
 }
