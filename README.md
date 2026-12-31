@@ -2,7 +2,7 @@
 
 ![Lock screen with a glass clock over the included wallpaper](docs/lockscreen.png)
 
-A Liquid Glass Hyprland session that sits next to an existing one, plus a matching SDDM login theme.
+A Liquid Glass Hyprland session you can choose alongside your existing one, plus an optional SDDM login theme that applies to the whole machine.
 Based on [sudarshanmg/liquid-glass](https://github.com/sudarshanmg/liquid-glass) (commit e1dffd3, MIT).
 
 Not affiliated with or endorsed by Apple. Apple, macOS, and Liquid Glass are trademarks of Apple Inc.
