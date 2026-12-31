@@ -324,7 +324,7 @@ PanelWindow {
                     id: statusCell
                     anchors.verticalCenter: parent.verticalCenter
                     spacing: 4
-                    CapsuleIcon { iconName: "wifi" }
+                    CapsuleIcon { visible: Material3.showPillWifi; iconName: "wifi" }
                     CapsuleIcon {
                         id: volumeCell
                         iconName: AudioService.volumeIcon

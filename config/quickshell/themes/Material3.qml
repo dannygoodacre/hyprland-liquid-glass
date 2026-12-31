@@ -217,6 +217,7 @@ Singleton {
     // spring & easing animations.
     property real shapeScale: 1.0
     property bool edgeLight: true   // all lit rims, on windows and on the shell
+    property bool showPillWifi: true
     property bool showWifi: true
     property bool showBluetooth: true
     property bool showFocus: true
@@ -339,6 +340,7 @@ Singleton {
             property real shapeScale: 1.0
             property bool reduceMotion: false
             property bool edgeLight: true
+            property bool showPillWifi: true
             property bool showWifi: true
             property bool showBluetooth: true
             property bool showFocus: true
@@ -362,6 +364,7 @@ Singleton {
             shapeScale      = themeConfig.shapeScale
             reduceMotion    = themeConfig.reduceMotion
             edgeLight   = themeConfig.edgeLight
+            showPillWifi = themeConfig.showPillWifi
             showWifi = themeConfig.showWifi
             showBluetooth = themeConfig.showBluetooth
             showFocus = themeConfig.showFocus
@@ -386,6 +389,7 @@ Singleton {
         themeConfig.shapeScale   = shapeScale
         themeConfig.reduceMotion = reduceMotion
         themeConfig.edgeLight = edgeLight
+        themeConfig.showPillWifi = showPillWifi
         themeConfig.showWifi = showWifi
         themeConfig.showBluetooth = showBluetooth
         themeConfig.showFocus = showFocus
@@ -411,6 +415,7 @@ Singleton {
     function setShapeScale(v) { shapeScale = v;    save() }
     function setReduceMotion(v) { reduceMotion = v; save() }
     function setEdgeLight(v) { edgeLight = v; save() }
+    function setShowPillWifi(v) { showPillWifi = v; save() }
     function setShowWifi(v) { showWifi = v; save() }
     function setShowBluetooth(v) { showBluetooth = v; save() }
     function setShowFocus(v) { showFocus = v; save() }
