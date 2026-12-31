@@ -1,0 +1,4 @@
+[Desktop Entry]
+Name=Hyprland (Liquid Glass)
+Exec=/home/user/.local/bin/hypr-glass
+Type=Application

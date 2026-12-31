@@ -1,0 +1,6 @@
+# Apple fonts and wallpapers: not ours to redistribute
+*.otf
+*.dmg
+SF-*.ttf
+sddm/liquid-glass/background.jpg
+__pycache__/

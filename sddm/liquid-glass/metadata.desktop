@@ -1,0 +1,6 @@
+[SddmGreeterTheme]
+Name=Liquid Glass
+Type=sddm-theme
+MainScript=Main.qml
+QtVersion=6
+Theme-Id=liquid-glass

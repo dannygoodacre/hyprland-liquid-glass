@@ -1,0 +1,2 @@
+#!/bin/sh
+exec env XDG_CONFIG_HOME="$HOME/.config/liquid-glass-session" start-hyprland
