@@ -217,6 +217,14 @@ Singleton {
     // spring & easing animations.
     property real shapeScale: 1.0
     property bool edgeLight: true   // all lit rims, on windows and on the shell
+    property bool showWifi: true
+    property bool showBluetooth: true
+    property bool showFocus: true
+    property bool showUsage: true
+    property bool showMedia: true
+    property bool showDark: true
+    property bool showAirplane: true
+    property bool showNightLight: true
     property bool dockFollowPointer: false   // false: the dock stays centred
     property bool reduceMotion: false
 
@@ -330,6 +338,14 @@ Singleton {
             property real shapeScale: 1.0
             property bool reduceMotion: false
             property bool edgeLight: true
+            property bool showWifi: true
+            property bool showBluetooth: true
+            property bool showFocus: true
+            property bool showUsage: true
+            property bool showMedia: true
+            property bool showDark: true
+            property bool showAirplane: true
+            property bool showNightLight: true
             property bool dockFollowPointer: false
         }
         onLoaded: {
@@ -344,6 +360,14 @@ Singleton {
             shapeScale      = themeConfig.shapeScale
             reduceMotion    = themeConfig.reduceMotion
             edgeLight   = themeConfig.edgeLight
+            showWifi = themeConfig.showWifi
+            showBluetooth = themeConfig.showBluetooth
+            showFocus = themeConfig.showFocus
+            showUsage = themeConfig.showUsage
+            showMedia = themeConfig.showMedia
+            showDark = themeConfig.showDark
+            showAirplane = themeConfig.showAirplane
+            showNightLight = themeConfig.showNightLight
             dockFollowPointer = themeConfig.dockFollowPointer
         }
     }
@@ -359,6 +383,14 @@ Singleton {
         themeConfig.shapeScale   = shapeScale
         themeConfig.reduceMotion = reduceMotion
         themeConfig.edgeLight = edgeLight
+        themeConfig.showWifi = showWifi
+        themeConfig.showBluetooth = showBluetooth
+        themeConfig.showFocus = showFocus
+        themeConfig.showUsage = showUsage
+        themeConfig.showMedia = showMedia
+        themeConfig.showDark = showDark
+        themeConfig.showAirplane = showAirplane
+        themeConfig.showNightLight = showNightLight
         themeConfig.dockFollowPointer = dockFollowPointer
         themeFile.writeAdapter()
         exportTimer.restart()
@@ -375,6 +407,14 @@ Singleton {
     function setShapeScale(v) { shapeScale = v;    save() }
     function setReduceMotion(v) { reduceMotion = v; save() }
     function setEdgeLight(v) { edgeLight = v; save() }
+    function setShowWifi(v) { showWifi = v; save() }
+    function setShowBluetooth(v) { showBluetooth = v; save() }
+    function setShowFocus(v) { showFocus = v; save() }
+    function setShowUsage(v) { showUsage = v; save() }
+    function setShowMedia(v) { showMedia = v; save() }
+    function setShowDark(v) { showDark = v; save() }
+    function setShowAirplane(v) { showAirplane = v; save() }
+    function setShowNightLight(v) { showNightLight = v; save() }
     function setDockFollowPointer(v) { dockFollowPointer = v; save() }
     function setDynamicColor(v) { dynamicColor = v; save() }
     function setDynamicAccent(c) { dynamicAccent = c; save() }

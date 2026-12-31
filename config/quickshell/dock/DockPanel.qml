@@ -101,7 +101,8 @@ Item {
 
             // ── Clock: tall, the anchor of the layout ──────────────
             GlassTile {
-                Layout.columnSpan: 2
+                // Hidden buttons give up their space, so the grid has no holes.
+                Layout.columnSpan: Material3.showWifi || Material3.showBluetooth || Material3.showFocus ? 2 : 4
                 Layout.rowSpan: 2
                 Layout.fillWidth: true
                 Layout.preferredHeight: 186
@@ -140,9 +141,11 @@ Item {
 
             // ── Wi-Fi, with live throughput ────────────────────────
             GlassTile {
+                visible: Material3.showWifi
                 Layout.columnSpan: 2
+                Layout.rowSpan: Material3.showBluetooth || Material3.showFocus ? 1 : 2
                 Layout.fillWidth: true
-                Layout.preferredHeight: 88
+                Layout.preferredHeight: Layout.rowSpan === 2 ? 186 : 88
                 active: Networking.wifiEnabled
                 onTapped: Networking.wifiEnabled = !Networking.wifiEnabled
 
@@ -162,8 +165,11 @@ Item {
             }
 
             GlassTile {
+                visible: Material3.showBluetooth
+                Layout.columnSpan: Material3.showFocus ? 1 : 2
+                Layout.rowSpan: Material3.showWifi ? 1 : 2
                 Layout.fillWidth: true
-                Layout.preferredHeight: 88
+                Layout.preferredHeight: Layout.rowSpan === 2 ? 186 : 88
                 readonly property bool on: Bluetooth.defaultAdapter ? Bluetooth.defaultAdapter.enabled : false
                 active: on
                 onTapped: if (Bluetooth.defaultAdapter) Bluetooth.defaultAdapter.enabled = !on
@@ -176,8 +182,11 @@ Item {
             }
 
             GlassTile {
+                visible: Material3.showFocus
+                Layout.columnSpan: Material3.showBluetooth ? 1 : 2
+                Layout.rowSpan: Material3.showWifi ? 1 : 2
                 Layout.fillWidth: true
-                Layout.preferredHeight: 88
+                Layout.preferredHeight: Layout.rowSpan === 2 ? 186 : 88
                 active: DndStore.active
                 onTapped: DndStore.setActive(!DndStore.active)
                 Column {
@@ -190,7 +199,8 @@ Item {
 
             // ── System: CPU sparkline + memory; opens btop ─────────
             GlassTile {
-                Layout.columnSpan: 2
+                visible: Material3.showUsage
+                Layout.columnSpan: Material3.showMedia ? 2 : 4
                 Layout.fillWidth: true
                 Layout.preferredHeight: 104
                 onTapped: Quickshell.execDetached(["kitty", "--class", "btop", "-e", "btop"])
@@ -248,7 +258,8 @@ Item {
 
             // ── Now playing ────────────────────────────────────────
             GlassTile {
-                Layout.columnSpan: 2
+                visible: Material3.showMedia
+                Layout.columnSpan: Material3.showUsage ? 2 : 4
                 Layout.fillWidth: true
                 Layout.preferredHeight: 104
                 interactive: false
@@ -376,9 +387,9 @@ Item {
             Layout.fillWidth: true
             spacing: 8
 
-            Chip { iconName: Material3.darkMode ? "dark_mode" : "light_mode"; label: "Dark"; active: Material3.darkMode; onTapped: Material3.toggleDark() }
-            Chip { iconName: "airplane"; label: "Airplane"; active: rfkill.blocked; onTapped: rfkill.setBlocked(!rfkill.blocked) }
-            Chip { iconName: "brightness_low"; label: "Night light"; active: NightLight.enabled; onTapped: NightLight.setEnabled(!NightLight.enabled) }
+            Chip { visible: Material3.showDark; iconName: Material3.darkMode ? "dark_mode" : "light_mode"; label: "Dark"; active: Material3.darkMode; onTapped: Material3.toggleDark() }
+            Chip { visible: Material3.showAirplane; iconName: "airplane"; label: "Airplane"; active: rfkill.blocked; onTapped: rfkill.setBlocked(!rfkill.blocked) }
+            Chip { visible: Material3.showNightLight; iconName: "brightness_low"; label: "Night light"; active: NightLight.enabled; onTapped: NightLight.setEnabled(!NightLight.enabled) }
 
             Item { Layout.fillWidth: true }
 
