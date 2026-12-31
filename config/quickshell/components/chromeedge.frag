@@ -5,7 +5,7 @@
 // bloom of the same rim, a faint echo on the far side, and at the corner the
 // light faces, soft bands running parallel to the curved edge (white, blue,
 // warm, violet) so the pane reads as thick, domed glass. Shared by ChromeEdge
-// (shell controls) and EdgeLight (app windows).
+// (shell controls).
 layout(location = 0) in vec2 qt_TexCoord0;
 layout(location = 0) out vec4 fragColor;
 

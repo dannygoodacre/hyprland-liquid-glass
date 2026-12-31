@@ -206,8 +206,8 @@ Singleton {
     readonly property bool glowEnabled:   !!_glow.enabled
 
     // ── Effects ──────────────────────────────────────────────────
-    // `chromeEdges`: lit glass edges on panels and controls (ChromeEdge) and
-    // on app windows (effects/EdgeLight). Only presets that ask get them.
+    // `chromeEdges`: lit glass edges on panels and controls (ChromeEdge).
+    // Only presets that ask get them.
     readonly property var _effects: preset && preset.effects ? preset.effects : ({})
     readonly property bool chromeEdges: !!_effects.chromeEdges
 

@@ -5,22 +5,10 @@ import "shade"
 import "notifications"
 import "launcher"
 import "osd"
-import "effects"
 import "dock"
 import "themes"
 
 ShellRoot {
-    // Lit glass edges on app windows, one overlay per screen, only in themes
-    // that use chrome edges. It sits on the Top layer, so the launcher,
-    // shade, notifications and OSD (all on Overlay) always draw above it.
-    Variants {
-        model: [] // window edge light disabled; was: Material3.chromeEdges ? Quickshell.screens : []
-        delegate: EdgeLight {
-            required property ShellScreen modelData
-            screen: modelData
-        }
-    }
-
     // Volume toast — single instance that follows the focused monitor,
     // like the launcher, so it appears once on the screen you're using.
     VolumeOsd {}
