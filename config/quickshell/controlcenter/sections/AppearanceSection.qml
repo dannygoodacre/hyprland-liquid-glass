@@ -380,6 +380,15 @@ Flickable {
             title: "Dock contents"
 
             SettingsRow {
+                label: "Wi-Fi on pill"
+                description: "Show the Wi-Fi icon on the pill."
+                MSwitch {
+                    checked: Material3.showPillWifi
+                    onToggled: (c) => Material3.setShowPillWifi(c)
+                }
+            }
+
+            SettingsRow {
                 label: "Wi-Fi"
                 description: "Show the Wi-Fi button in the dock panel."
                 MSwitch {
