@@ -47,9 +47,9 @@ PanelWindow {
     WlrLayershell.layer: WlrLayer.Top
     WlrLayershell.namespace: "quickshell-dock"
     WlrLayershell.keyboardFocus: dock.mode === "open" ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
-    mask: Region { item: capsule; Region { item: edge } }
+    mask: Region { item: capsule; Region { item: Material3.dockFollowPointer ? edge : null } }
 
-    // Where the capsule centres itself: the pointer's x when it last touched the bottom edge.
+    // With dockFollowPointer, the capsule centres on the x where the pointer last touched the bottom edge.
     property real anchorX: width / 2
     Item {
         id: edge
@@ -126,7 +126,9 @@ PanelWindow {
 
     ClippingRectangle {
         id: capsule
-        x: Math.max(8, Math.min(parent.width - width - 8, dock.anchorX - width / 2))
+        x: Material3.dockFollowPointer
+           ? Math.max(8, Math.min(parent.width - width - 8, dock.anchorX - width / 2))
+           : (parent.width - width) / 2
         anchors.bottom: parent.bottom
         // Auto-hide: only a 3px strip stays on screen at rest. Shown, it sits flush so the pointer stays on it.
         anchors.bottomMargin: dock.mode === "rest" ? 3 - height : 0

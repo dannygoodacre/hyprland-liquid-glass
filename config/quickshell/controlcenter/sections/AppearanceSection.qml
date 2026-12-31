@@ -361,6 +361,15 @@ Flickable {
                     onToggled: (c) => Material3.setDockEdgeLight(c)
                 }
             }
+
+            SettingsRow {
+                label: "Appear at pointer"
+                description: "Show the dock wherever the pointer touches the bottom edge, not only in the centre."
+                MSwitch {
+                    checked: Material3.dockFollowPointer
+                    onToggled: (c) => Material3.setDockFollowPointer(c)
+                }
+            }
         }
 
         SettingsSection {
