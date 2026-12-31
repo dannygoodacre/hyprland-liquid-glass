@@ -31,20 +31,6 @@ hl.window_rule({
 	no_focus = true,
 })
 
--- rofi slides up from the bottom like opening a sketchbook drawer
-hl.layer_rule({
-	name = "rofi-slide",
-	match = { namespace = "rofi" },
-	animation = "slide bottom",
-})
-
--- waybar dock stays put; no animation noise
-hl.layer_rule({
-	name = "waybar-no-anim",
-	match = { namespace = "waybar" },
-	animation = "fade",
-})
-
 -- Quickshell glass: blur whatever sits behind the shell's translucent panels.
 -- ignore_alpha keeps fully transparent areas (gaps around the floating bar,
 -- the shade's margins) from being blurred too.
