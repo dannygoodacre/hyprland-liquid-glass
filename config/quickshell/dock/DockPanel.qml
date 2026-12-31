@@ -352,6 +352,7 @@ Item {
             spacing: 24
             MSlider {
                 id: volume
+                wheelStep: 0.05
                 Layout.fillWidth: true
                 iconName: AudioService.volumeIcon
                 fillColor: Material3.on.surface
@@ -361,6 +362,7 @@ Item {
             }
             MSlider {
                 id: bright
+                wheelStep: 0.05
                 Layout.fillWidth: true
                 iconName: "brightness"
                 fillColor: Material3.on.surface
