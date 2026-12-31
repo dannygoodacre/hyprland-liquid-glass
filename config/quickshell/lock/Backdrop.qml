@@ -1,15 +1,13 @@
 import QtQuick
-import QtQuick.Effects
 import Quickshell.Io
 
-// The current wallpaper of one screen (asked from awww), blurred and dimmed.
-// Shared by the lock screen and the welcome. Retries a few times, since at
+// The current wallpaper of one screen (asked from awww), drawn sharp.
+// Retries a few times, since at
 // login awww may not be answering yet; until then it's plain near-black.
 Item {
     id: root
 
     property string screenName: ""
-    property bool soft: true   // false: sharp, undimmed wallpaper (lock screen)
     property string wallpaper: ""
     property int tries: 0
 
@@ -44,20 +42,6 @@ Item {
         source: root.wallpaper !== "" ? "file://" + root.wallpaper : ""
         fillMode: Image.PreserveAspectCrop
         asynchronous: true
-        sourceSize: root.soft ? Qt.size(Math.round(root.width / 2), Math.round(root.height / 2)) : Qt.size(root.width, root.height)
-        visible: !root.soft   // lock screen: draw the image directly, no effect pass
+        sourceSize: Qt.size(root.width, root.height)
     }
-    MultiEffect {
-        visible: root.soft
-        anchors.fill: parent
-        source: wall
-        blurEnabled: root.soft
-        blur: 1.0
-        blurMax: 64
-        brightness: root.soft ? -0.18 : -0.06
-        saturation: root.soft ? -0.15 : 0
-        opacity: wall.status === Image.Ready ? 1 : 0
-        Behavior on opacity { NumberAnimation { duration: 500 } }
-    }
-    Rectangle { anchors.fill: parent; color: Qt.rgba(0, 0, 0, root.soft ? 0.18 : 0) }
 }
