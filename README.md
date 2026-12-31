@@ -11,11 +11,31 @@ Not affiliated with or endorsed by Apple. Apple, macOS, and Liquid Glass are tra
 
 `wallpapers/wallpaper.png` is an original 3440x1440 gradient, included here. To use another, change `config/hypr/modules/autostart.lua`.
 
+## Keys
+
+| Keys | Action |
+|---|---|
+| Super+Space | app launcher |
+| Super+Q / Super+E | terminal / file manager |
+| Super+F | Firefox |
+| Super+C / Super+V | close window / toggle floating |
+| Super+H J K L, or arrows | move focus |
+| Super+Shift+H / L | swap window left / right |
+| Super+Alt+H / L | split 1/4-3/4 / 3/4-1/4 |
+| Super+T / Super+Alt+P | toggle split / pseudo-tile |
+| Super+1-0 | switch workspace (add Shift to move the window) |
+| Super+S | scratchpad (add Shift to send the window) |
+| Super+P | screenshot to clipboard |
+| Super+Alt+R (+Shift) | record a region (the whole screen) |
+| Super+I | Control Center |
+| Super+Escape | lock |
+| Super+Shift+M | log out |
+
 ## Requirements (Arch)
 
     sudo pacman -S --needed hyprland quickshell kitty starship awww hypridle hyprlock grim slurp \
       wl-clipboard wf-recorder jq brightnessctl btop python qt6-5compat shader-slang sddm \
-      polkit-kde-agent firefox yazi playerctl libnotify
+      polkit-kde-agent firefox yazi playerctl libnotify wireplumber
 
 Env settings assume an NVIDIA GPU (`config/hypr/modules/env.lua`).
 
