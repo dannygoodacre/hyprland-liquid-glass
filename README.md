@@ -27,7 +27,6 @@ Clone the repo, open Claude Code in it and ask: *"Install this setup by followin
 
 - Back up `~/.config` before writing, and don't overwrite the existing Hyprland config.
 - Check the GPU. Without an NVIDIA card, remove the NVIDIA lines from `config/hypr/modules/env.lua`.
-- Replace `/home/user` in `session/hyprland-glass.desktop` with the user's home directory.
 - Give the user the `sudo` commands to run.
 - Before the user logs out, run `Hyprland --verify-config -c ~/.config/liquid-glass-session/hypr/hyprland.lua`.
 - Install the login theme only if the user asks, and give them the recovery command first.
@@ -41,15 +40,16 @@ Run from the repo root, on a machine with no `~/.config/liquid-glass-session` ye
     cp -r config/. $G/
     # everything else in ~/.config is shared with the normal session
     for e in ~/.config/*; do n=${e##*/}; [ -e $G/$n ] || [ $n = quickshell ] || ln -s $e $G/$n; done
-    cp bin/* ~/.local/bin/
+    cp bin/record_*.sh ~/.local/bin/
     mkdir -p ~/.config/wallpapers
     cp -n wallpapers/wallpaper.png ~/.config/wallpapers/
     mkdir -p ~/.local/share/fonts/quickshell
     cp config/quickshell/assets/fonts/*.ttf ~/.local/share/fonts/quickshell/
     fc-cache -f
 
-Session entry (fix the home path in `Exec` first):
+Session launcher and entry:
 
+    sudo install -Dm755 bin/hypr-glass /usr/local/bin/hypr-glass
     sudo install -Dm644 session/hyprland-glass.desktop /usr/share/wayland-sessions/hyprland-glass.desktop
 
 Login theme. Copy the wallpaper in first: `cp wallpapers/wallpaper.png sddm/liquid-glass/background.png`.
