@@ -24,7 +24,7 @@ Rectangle {
     }
 
     FontLoader { id: sf; source: "Geist-Variable.ttf" }
-    Image { id: wall; anchors.fill: parent; source: "background.jpg"; fillMode: Image.PreserveAspectCrop; sourceSize: Qt.size(width, height) }
+    Image { id: wall; anchors.fill: parent; source: "background.png"; fillMode: Image.PreserveAspectCrop; sourceSize: Qt.size(width, height) }
     ShaderEffectSource { id: wallTex; visible: false; sourceItem: wall; live: true }
 
     property date now: new Date()

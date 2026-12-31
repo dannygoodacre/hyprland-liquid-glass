@@ -2,5 +2,5 @@
 *.otf
 *.dmg
 SF-*.ttf
-sddm/liquid-glass/background.jpg
+sddm/liquid-glass/background.png
 __pycache__/

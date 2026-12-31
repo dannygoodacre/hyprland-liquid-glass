@@ -3,7 +3,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("/usr/lib/polkit-kde-authentication-agent-1")
     hl.exec_cmd("qs -p " .. home .. "/.config/liquid-glass-session/quickshell/shell.qml")
     hl.exec_cmd("awww-daemon")
-    hl.exec_cmd("sh -c 'sleep 1; awww img " .. home .. "/.config/wallpapers/wallpaper.jpg'")
+    hl.exec_cmd("sh -c 'sleep 1; awww img " .. home .. "/.config/wallpapers/wallpaper.png'")
     hl.exec_cmd("hypridle")
     -- waybar is a systemd user service, so it starts here too; stop it for this session
     hl.exec_cmd("sh -c 'sleep 2; systemctl --user stop waybar'")

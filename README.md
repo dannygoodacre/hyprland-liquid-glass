@@ -1,13 +1,15 @@
 # hyprland-liquid-glass
 
+![Lock screen with a glass clock over the included wallpaper](docs/lockscreen.png)
+
 A Liquid Glass Hyprland session that sits next to an existing one, plus a matching SDDM login theme.
 Based on [sudarshanmg/liquid-glass](https://github.com/sudarshanmg/liquid-glass) (commit e1dffd3, MIT).
 
 Not affiliated with or endorsed by Apple. Apple, macOS, and Liquid Glass are trademarks of Apple Inc.
 
-## Not in this repo
+## Wallpaper
 
-- Wallpaper: put one at `~/.config/wallpapers/wallpaper.jpg`, or change `config/hypr/modules/autostart.lua`.
+`wallpapers/wallpaper.png` is an original 3440x1440 gradient, included here. To use another, change `config/hypr/modules/autostart.lua`.
 
 ## Requirements (Arch)
 
@@ -40,6 +42,8 @@ Run from the repo root, on a machine with no `~/.config/liquid-glass-session` ye
     # everything else in ~/.config is shared with the normal session
     for e in ~/.config/*; do n=${e##*/}; [ -e $G/$n ] || [ $n = quickshell ] || ln -s $e $G/$n; done
     cp bin/* ~/.local/bin/
+    mkdir -p ~/.config/wallpapers
+    cp -n wallpapers/wallpaper.png ~/.config/wallpapers/
     mkdir -p ~/.local/share/fonts/quickshell
     cp config/quickshell/assets/fonts/*.ttf ~/.local/share/fonts/quickshell/
     fc-cache -f
@@ -48,7 +52,7 @@ Session entry (fix the home path in `Exec` first):
 
     sudo install -Dm644 session/hyprland-glass.desktop /usr/share/wayland-sessions/hyprland-glass.desktop
 
-Login theme. Copy your wallpaper to `sddm/liquid-glass/background.jpg` first.
+Login theme. Copy the wallpaper in first: `cp wallpapers/wallpaper.png sddm/liquid-glass/background.png`.
 
     sudo cp -r sddm/liquid-glass /usr/share/sddm/themes/
     sudo install -Dm644 sddm/10-liquid-glass-theme.conf /etc/sddm.conf.d/10-liquid-glass-theme.conf
