@@ -217,6 +217,7 @@ Singleton {
     // spring & easing animations.
     property real shapeScale: 1.0
     property bool edgeLight: true   // all lit rims, on windows and on the shell
+    property bool dockFollowPointer: false   // false: the dock stays centred
     property bool reduceMotion: false
 
     // ── Type scale (family + size) ───────────────────────────────
@@ -329,6 +330,7 @@ Singleton {
             property real shapeScale: 1.0
             property bool reduceMotion: false
             property bool edgeLight: true
+            property bool dockFollowPointer: false
         }
         onLoaded: {
             presetId        = themeConfig.preset
@@ -342,6 +344,7 @@ Singleton {
             shapeScale      = themeConfig.shapeScale
             reduceMotion    = themeConfig.reduceMotion
             edgeLight   = themeConfig.edgeLight
+            dockFollowPointer = themeConfig.dockFollowPointer
         }
     }
 
@@ -356,6 +359,7 @@ Singleton {
         themeConfig.shapeScale   = shapeScale
         themeConfig.reduceMotion = reduceMotion
         themeConfig.edgeLight = edgeLight
+        themeConfig.dockFollowPointer = dockFollowPointer
         themeFile.writeAdapter()
         exportTimer.restart()
     }
@@ -371,6 +375,7 @@ Singleton {
     function setShapeScale(v) { shapeScale = v;    save() }
     function setReduceMotion(v) { reduceMotion = v; save() }
     function setEdgeLight(v) { edgeLight = v; save() }
+    function setDockFollowPointer(v) { dockFollowPointer = v; save() }
     function setDynamicColor(v) { dynamicColor = v; save() }
     function setDynamicAccent(c) { dynamicAccent = c; save() }
     function setThemeMode(mode) { themeMode = mode; save() }
