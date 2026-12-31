@@ -351,16 +351,20 @@ Flickable {
         }
 
         SettingsSection {
-            title: "Dock"
+            title: "Border lighting"
 
             SettingsRow {
                 label: "Edge lighting"
-                description: "Lit rims on the dock, its panel and the Control Center."
+                description: "Lit rims on windows, the dock, panels and popups."
                 MSwitch {
-                    checked: Material3.dockEdgeLight
-                    onToggled: (c) => Material3.setDockEdgeLight(c)
+                    checked: Material3.edgeLight
+                    onToggled: (c) => Material3.setEdgeLight(c)
                 }
             }
+        }
+
+        SettingsSection {
+            title: "Dock"
 
             SettingsRow {
                 label: "Appear at pointer"

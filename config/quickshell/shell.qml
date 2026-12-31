@@ -14,7 +14,7 @@ ShellRoot {
     // that use chrome edges. It sits on the Top layer, so the launcher,
     // shade, notifications and OSD (all on Overlay) always draw above it.
     Variants {
-        model: [] // window edge light disabled; was: Material3.chromeEdges ? Quickshell.screens : []
+        model: Material3.chromeEdges && Material3.edgeLight ? Quickshell.screens : []
         delegate: EdgeLight {
             required property ShellScreen modelData
             screen: modelData

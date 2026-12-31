@@ -159,6 +159,7 @@ Item {
 
             ShaderEffect {
                 anchors.fill: parent
+                visible: Material3.edgeLight
                 fragmentShader: Qt.resolvedUrl("../dock/droplet.frag.qsb")
                 property vector2d itemSize: Qt.vector2d(width, height)
                 property real radius: shape.radius

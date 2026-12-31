@@ -1,5 +1,4 @@
 import QtQuick
-import Quickshell
 import "../themes"
 
 // Chrome edge for any rounded control or panel (see chromeedge.frag). It is
@@ -18,8 +17,7 @@ Item {
     id: root
     anchors.fill: parent
     z: 1000
-    // A window can opt out with `edgeLight: false` (the dock does).
-    visible: Material3.chromeEdges && !(QsWindow.window && QsWindow.window.edgeLight === false)
+    visible: Material3.chromeEdges && Material3.edgeLight
 
     property real radius: 0
     // Exposed so other layers (the dock's droplet light) can share this

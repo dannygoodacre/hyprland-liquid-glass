@@ -116,7 +116,7 @@ PanelWindow {
         // The editorial bar is itself a pane of glass, so its edge keeps a
         // little light on even at rest.
         ChromeEdge {
-            visible: bar.editorial
+            visible: bar.editorial && Material3.edgeLight
             radius: Material3.shapeLG
             restIntensity: 0.38
             hoverIntensity: 0.7

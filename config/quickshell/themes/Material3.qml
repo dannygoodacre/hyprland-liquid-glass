@@ -216,7 +216,7 @@ Singleton {
     // `reduceMotion` is a global hint consumers can check to skip/shorten
     // spring & easing animations.
     property real shapeScale: 1.0
-    property bool dockEdgeLight: true   // lit rims on the dock and its panel
+    property bool edgeLight: true   // all lit rims, on windows and on the shell
     property bool dockFollowPointer: false   // false: the dock stays centred
     property bool reduceMotion: false
 
@@ -329,7 +329,7 @@ Singleton {
             property real fontScale: 1.0
             property real shapeScale: 1.0
             property bool reduceMotion: false
-            property bool dockEdgeLight: true
+            property bool edgeLight: true
             property bool dockFollowPointer: false
         }
         onLoaded: {
@@ -343,7 +343,7 @@ Singleton {
             fontScale       = themeConfig.fontScale
             shapeScale      = themeConfig.shapeScale
             reduceMotion    = themeConfig.reduceMotion
-            dockEdgeLight   = themeConfig.dockEdgeLight
+            edgeLight   = themeConfig.edgeLight
             dockFollowPointer = themeConfig.dockFollowPointer
         }
     }
@@ -358,7 +358,7 @@ Singleton {
         themeConfig.fontScale    = fontScale
         themeConfig.shapeScale   = shapeScale
         themeConfig.reduceMotion = reduceMotion
-        themeConfig.dockEdgeLight = dockEdgeLight
+        themeConfig.edgeLight = edgeLight
         themeConfig.dockFollowPointer = dockFollowPointer
         themeFile.writeAdapter()
         exportTimer.restart()
@@ -374,7 +374,7 @@ Singleton {
     function setFontScale(v)  { fontScale = v;     save() }
     function setShapeScale(v) { shapeScale = v;    save() }
     function setReduceMotion(v) { reduceMotion = v; save() }
-    function setDockEdgeLight(v) { dockEdgeLight = v; save() }
+    function setEdgeLight(v) { edgeLight = v; save() }
     function setDockFollowPointer(v) { dockFollowPointer = v; save() }
     function setDynamicColor(v) { dynamicColor = v; save() }
     function setDynamicAccent(c) { dynamicAccent = c; save() }
