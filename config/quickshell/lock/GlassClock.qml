@@ -6,6 +6,7 @@ Item {
     required property var backdrop
     required property size screenSize
     property string text: ""
+    property string family: "Geist"
 
     implicitWidth: label.implicitWidth + 40
     implicitHeight: label.implicitHeight
@@ -15,8 +16,9 @@ Item {
         anchors.centerIn: parent
         text: root.text
         color: "white"
-        font.family: "Geist"
+        font.family: root.family
         font.weight: Font.DemiBold
+        font.variableAxes: ({ "wght": 600 })
         renderType: Text.CurveRendering
         font.pixelSize: Math.round(root.screenSize.height * 0.17)
     }
