@@ -377,6 +377,91 @@ Flickable {
         }
 
         SettingsSection {
+            title: "Dock contents"
+
+            SettingsRow {
+                label: "Wi-Fi on pill"
+                description: "Show the Wi-Fi icon on the pill."
+                MSwitch {
+                    checked: Material3.showPillWifi
+                    onToggled: (c) => Material3.setShowPillWifi(c)
+                }
+            }
+
+            SettingsRow {
+                label: "Wi-Fi"
+                description: "Show the Wi-Fi button in the dock panel."
+                MSwitch {
+                    checked: Material3.showWifi
+                    onToggled: (c) => Material3.setShowWifi(c)
+                }
+            }
+
+            SettingsRow {
+                label: "Bluetooth"
+                description: "Show the Bluetooth button in the dock panel."
+                MSwitch {
+                    checked: Material3.showBluetooth
+                    onToggled: (c) => Material3.setShowBluetooth(c)
+                }
+            }
+
+            SettingsRow {
+                label: "Focus"
+                description: "Show the Focus button in the dock panel."
+                MSwitch {
+                    checked: Material3.showFocus
+                    onToggled: (c) => Material3.setShowFocus(c)
+                }
+            }
+
+            SettingsRow {
+                label: "Usage"
+                description: "Show the CPU and memory section in the dock panel."
+                MSwitch {
+                    checked: Material3.showUsage
+                    onToggled: (c) => Material3.setShowUsage(c)
+                }
+            }
+
+            SettingsRow {
+                label: "Media"
+                description: "Show the now playing section in the dock panel."
+                MSwitch {
+                    checked: Material3.showMedia
+                    onToggled: (c) => Material3.setShowMedia(c)
+                }
+            }
+
+            SettingsRow {
+                label: "Dark"
+                description: "Show the Dark button in the dock panel."
+                MSwitch {
+                    checked: Material3.showDark
+                    onToggled: (c) => Material3.setShowDark(c)
+                }
+            }
+
+            SettingsRow {
+                label: "Airplane"
+                description: "Show the Airplane button in the dock panel."
+                MSwitch {
+                    checked: Material3.showAirplane
+                    onToggled: (c) => Material3.setShowAirplane(c)
+                }
+            }
+
+            SettingsRow {
+                label: "Night light"
+                description: "Show the Night light button in the dock panel."
+                MSwitch {
+                    checked: Material3.showNightLight
+                    onToggled: (c) => Material3.setShowNightLight(c)
+                }
+            }
+        }
+
+        SettingsSection {
             title: "Accent palette"
 
             Flow {
