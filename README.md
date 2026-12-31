@@ -12,9 +12,23 @@ Not affiliated with or endorsed by Apple. Apple, macOS, and Liquid Glass are tra
 ## Requirements (Arch)
 
     sudo pacman -S --needed hyprland quickshell kitty starship awww hypridle hyprlock grim slurp \
-      wl-clipboard wf-recorder jq brightnessctl btop python qt6-5compat shader-slang sddm
+      wl-clipboard wf-recorder jq brightnessctl btop python qt6-5compat shader-slang sddm \
+      polkit-kde-agent firefox yazi playerctl libnotify
 
-Also used: polkit-kde-agent, firefox, yazi. Env settings assume an NVIDIA GPU (`config/hypr/modules/env.lua`).
+Env settings assume an NVIDIA GPU (`config/hypr/modules/env.lua`).
+
+## Install with Claude Code
+
+Clone the repo, open Claude Code in it and ask: *"Install this setup by following the README."*
+
+**Notes for agents**
+
+- Back up `~/.config` before writing, and don't overwrite the existing Hyprland config.
+- Check the GPU. Without an NVIDIA card, remove the NVIDIA lines from `config/hypr/modules/env.lua`.
+- Replace `/home/user` in `session/hyprland-glass.desktop` with the user's home directory.
+- Give the user the `sudo` commands to run.
+- Before the user logs out, run `Hyprland --verify-config -c ~/.config/liquid-glass-session/hypr/hyprland.lua`.
+- Install the login theme only if the user asks, and give them the recovery command first.
 
 ## Restore
 
