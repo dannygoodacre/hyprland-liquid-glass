@@ -45,7 +45,9 @@ PanelWindow {
     exclusiveZone: 0
     WlrLayershell.layer: WlrLayer.Top
     WlrLayershell.namespace: "quickshell-dock"
-    WlrLayershell.keyboardFocus: dock.mode === "open" ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
+    // Wayland only reports Shift to a surface with keyboard focus, so take it while the pointer is on the volume icon.
+    WlrLayershell.keyboardFocus: dock.mode === "open" ? WlrKeyboardFocus.OnDemand
+                               : volumeCell.hovered ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
     mask: Region { item: capsule; Region { item: Material3.dockFollowPointer ? edge : null } }
 
     // With dockFollowPointer, the capsule centres on the x where the pointer last touched the bottom edge.
@@ -298,7 +300,21 @@ PanelWindow {
                     anchors.verticalCenter: parent.verticalCenter
                     spacing: 4
                     CapsuleIcon { iconName: "wifi" }
-                    CapsuleIcon { iconName: AudioService.volumeIcon }
+                    CapsuleIcon {
+                        id: volumeCell
+                        iconName: AudioService.volumeIcon
+                        hoverText: AudioService.muted ? "off" : Math.round(AudioService.volume * 100)
+
+                        // Scroll: 5% per notch, 1% with Shift.
+                        WheelHandler {
+                            acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+                            onWheel: (event) => {
+                                const step = (event.modifiers & Qt.ShiftModifier) ? 0.01 : 0.05
+                                const delta = event.angleDelta.y || event.angleDelta.x
+                                AudioService.setDefaultVolume(Math.max(0, Math.min(1.5, AudioService.volume + delta / 120 * step)))
+                            }
+                        }
+                    }
                     Row {
                         anchors.verticalCenter: parent.verticalCenter
                         spacing: 2
@@ -355,6 +371,9 @@ PanelWindow {
     component CapsuleIcon: Item {
         id: ci
         property string iconName
+        property string hoverText   // shown in place of the icon under the pointer
+        readonly property alias hovered: iconHover.hovered
+        readonly property bool showText: hovered && hoverText !== ""
         width: 28
         height: 28
         anchors.verticalCenter: parent ? parent.verticalCenter : undefined
@@ -371,8 +390,17 @@ PanelWindow {
             hoverIntensity: 0.9
             bandScale: 0.45
         }
+        Text {
+            anchors.centerIn: parent
+            visible: ci.showText
+            text: ci.hoverText
+            color: Material3.on.surface
+            font.family: Material3.fontFamilyMono
+            font.pixelSize: Material3.labelSize
+        }
         Icon {
             anchors.centerIn: parent
+            visible: !ci.showText
             name: ci.iconName
             size: 17
             color: iconHover.hovered ? Material3.on.surface : Material3.on.surfaceVariant
