@@ -217,6 +217,7 @@ PanelWindow {
         // mode, where it would otherwise grey the white glass.
         ShaderEffect {
             anchors.fill: parent
+            visible: Material3.edgeLight
             fragmentShader: Qt.resolvedUrl("droplet.frag.qsb")
             property vector2d itemSize: Qt.vector2d(width, height)
             property real radius: capsule.radius

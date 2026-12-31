@@ -125,7 +125,7 @@ Item {
         // rather than disappearing into an equally-bright outline.
         border.color: root.editorial ? Material3.withAlpha(Material3.on.surface, 0.1) : Material3.withAlpha(root.accent, 0.4)
 
-        ChromeEdge { visible: root.editorial && Material3.chromeEdges; radius: panel.radius; restIntensity: 0.4 }
+        ChromeEdge { visible: root.editorial && Material3.chromeEdges && Material3.edgeLight; radius: panel.radius; restIntensity: 0.4 }
 
         // Slides up a few pixels as it fades in, so the prompt reads as
         // arriving rather than blinking into place.

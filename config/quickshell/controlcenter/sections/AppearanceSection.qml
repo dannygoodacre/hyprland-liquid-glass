@@ -351,6 +351,19 @@ Flickable {
         }
 
         SettingsSection {
+            title: "Border lighting"
+
+            SettingsRow {
+                label: "Edge lighting"
+                description: "Lit rims on windows, the dock, panels and popups."
+                MSwitch {
+                    checked: Material3.edgeLight
+                    onToggled: (c) => Material3.setEdgeLight(c)
+                }
+            }
+        }
+
+        SettingsSection {
             title: "Accent palette"
 
             Flow {

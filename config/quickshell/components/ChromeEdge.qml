@@ -17,7 +17,7 @@ Item {
     id: root
     anchors.fill: parent
     z: 1000
-    visible: Material3.chromeEdges
+    visible: Material3.chromeEdges && Material3.edgeLight
 
     property real radius: 0
     // Exposed so other layers (the dock's droplet light) can share this
