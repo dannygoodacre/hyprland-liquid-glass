@@ -78,3 +78,10 @@ Login theme. Copy the wallpaper in first: `cp wallpapers/wallpaper.png sddm/liqu
     sudo install -Dm644 sddm/10-liquid-glass-theme.conf /etc/sddm.conf.d/10-liquid-glass-theme.conf
 
 If the login screen breaks: Ctrl+Alt+F3, then `sudo rm /etc/sddm.conf.d/10-liquid-glass-theme.conf && sudo systemctl restart sddm`.
+
+## Prompt
+
+To use the themed starship prompt in this session only, add to `~/.bashrc`:
+
+    [ -n "$XDG_CONFIG_HOME" ] && [ -f "$XDG_CONFIG_HOME/starship/theme.toml" ] && export STARSHIP_CONFIG="$XDG_CONFIG_HOME/starship/theme.toml"
+    eval "$(starship init bash)"

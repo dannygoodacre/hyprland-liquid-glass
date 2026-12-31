@@ -7,9 +7,8 @@ import Qt5Compat.GraphicalEffects
 import "../components"
 import "../themes"
 
-// One screen of the lock, layout A ("Signature"): the wallpaper blurred
-// behind the date and a large glass time at the top, and the password field as the dock capsule, where the
-// dock sits.
+// One screen of the lock: the wallpaper, the date and a large glass time at
+// the top, and the username and password field at the bottom.
 Item {
     id: surf
 
@@ -23,7 +22,6 @@ Item {
         id: backdrop
         anchors.fill: parent
         screenName: surf.screenName
-        soft: false
     }
     // The backdrop as a texture, for the password capsule's refraction.
     ShaderEffectSource {
