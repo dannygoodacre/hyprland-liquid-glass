@@ -66,7 +66,7 @@ ShellRoot {
         WlSessionLockSurface {
             id: lockSurface
             color: "black"
-            LockSurface {
+            Arrive {
                 anchors.fill: parent
                 lockRoot: root
                 screenName: lockSurface.screen ? lockSurface.screen.name : ""
@@ -81,7 +81,7 @@ ShellRoot {
             implicitWidth: 1280
             implicitHeight: 800
             color: "black"
-            LockSurface {
+            Arrive {
                 anchors.fill: parent
                 lockRoot: root
                 screenName: "DP-1"

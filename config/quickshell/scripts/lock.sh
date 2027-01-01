@@ -9,11 +9,23 @@ LOG="${XDG_RUNTIME_DIR:-/tmp}/qs-lock.log"
 pgrep -f "^(/usr/bin/)?qs .*Lock\.qml" >/dev/null && exit 0
 pidof hyprlock >/dev/null && exit 0
 
+# Snapshot each screen for the lock animation (lock/Arrive.qml). It stays in
+# the private, in-memory runtime directory and is removed once loaded.
+snapshots() { rm -f "${XDG_RUNTIME_DIR:?}"/lock-snap-*.ppm; }
+if [ -n "$XDG_RUNTIME_DIR" ]; then
+    snapshots
+    for o in $(hyprctl monitors -j | jq -r '.[].name'); do
+        timeout 1 grim -t ppm -o "$o" "$XDG_RUNTIME_DIR/lock-snap-$o.ppm"
+    done
+    trap snapshots EXIT
+fi
+
 qs --no-duplicate -p "$QS_LOCK" >"$LOG" 2>&1 &
 pid=$!
 
 fallback() {
     kill "$pid" 2>/dev/null
+    [ -n "$XDG_RUNTIME_DIR" ] && snapshots
     exec hyprlock
 }
 
